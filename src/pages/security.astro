@@ -10,6 +10,17 @@ const layers = [
   { title: "Continuous improvement", copy: "We keep looking for new ways to put more distance between security and specifics." },
   { title: "Peace of mind", copy: "Read this page as often as necessary. The locks will still be here." },
 ];
+const stages = [
+  { title: "Identify the concern", copy: "Every concern starts somewhere. Our first step is to give it a name that fits comfortably in a heading." },
+  { title: "Add another layer", copy: "If one layer of reassurance leaves room for doubt, we add a second. This is why the process has more than one step." },
+  { title: "Review the reassurance", copy: "We read it back to make sure it still sounds reassuring. If it does, the process has worked as described." },
+];
+const questions = [
+  { title: "How seriously do you take this?", copy: "Very, very seriously. The second very was retained after a review of the first." },
+  { title: "Why are there so many padlocks?", copy: "One padlock could be a coincidence. At this point it would be difficult to argue that we put them here by accident." },
+  { title: "What if I have a more specific question?", copy: "Specific questions are welcome. They help us identify the places where our general statement could be longer." },
+  { title: "Is my peace of mind a priority?", copy: "Yes. It is mentioned above the first row of padlocks and reaffirmed down here, in case you started at the bottom." },
+];
 ---
 
 <Layout title="Security" description="Southbag takes your security very, very seriously. A satirical statement, with locks." currentPage="security" enableAnalytics={false} breadcrumbs={[{ name: "Southbag", path: "/" }, { name: "Security", path: "/security" }]}>
@@ -33,6 +44,35 @@ const layers = [
     <h2 id="security-layers">A framework for feeling secure</h2>
     <div class="cards">
       {layers.map(({ title, copy }) => (
+        <article>
+          <svg aria-hidden="true"><use href="#sb-security-lock" /></svg>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="process-band" aria-labelledby="security-process">
+    <div class="sb-container security-body">
+      <p class="kicker">The reassurance process</p>
+      <h2 id="security-process">From concern to confidence</h2>
+      <ol class="cards steps">
+        {stages.map(({ title, copy }, i) => (
+          <li>
+            <div class="step-label"><span class="kicker">Stage 0{i + 1}</span><svg aria-hidden="true"><use href="#sb-security-lock" /></svg></div>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="lock-strip process-locks" aria-hidden="true">{Array.from({ length: 8 }, () => <svg><use href="#sb-security-lock" /></svg>)}</div>
+    </div>
+  </section>
+  <section class="sb-container security-body security-questions" aria-labelledby="security-questions">
+    <p class="kicker">Further reassurance</p>
+    <h2 id="security-questions">Questions we were ready for</h2>
+    <div class="question-grid">
+      {questions.map(({ title, copy }) => (
         <article>
           <svg aria-hidden="true"><use href="#sb-security-lock" /></svg>
           <h3>{title}</h3>
@@ -64,8 +104,16 @@ const layers = [
   .lock-strip svg, article svg, .signoff svg { width: 23px; height: 23px; flex: 0 0 auto; color: #6793de; }
   .security-body { padding-top: 44px; }
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  article { padding: 20px; background: var(--sb-card); border: 1px solid var(--sb-border); }
+  article, .steps li { padding: 20px; background: var(--sb-card); border: 1px solid var(--sb-border); }
+  .process-band { margin-top: 44px; background: #0e172740; border-block: 1px solid var(--sb-border); }
+  .process-band .security-body { padding-bottom: 26px; }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .step-label { display: flex; justify-content: space-between; align-items: center; }
+  .step-label svg { width: 23px; height: 23px; color: #6793de; }
+  .process-locks { margin-top: 26px; margin-bottom: 0; }
+  .question-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .security-questions { padding-bottom: 32px; }
   .signoff { display: flex; gap: 10px; align-items: center; margin-top: 24px; }
   @media (max-width: 700px) { .hero-inner { grid-template-columns: 1fr; padding-top: calc(var(--nav-height) + 24px); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 430px) { .cards { grid-template-columns: 1fr; } }
+  @media (max-width: 430px) { .cards, .question-grid { grid-template-columns: 1fr; } }
 </style>
