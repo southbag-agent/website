@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+export const prerender = true;
+
+const layers = [
+  { title: "Multiple layers", copy: "Our approach is multi-layered. One layer alone would raise obvious questions about the other layers." },
+  { title: "Enterprise-grade concern", copy: "We take your security seriously at every level, including the level at which we say we take it seriously." },
+  { title: "Proactive reassurance", copy: "Why wait for a question? Our commitment to providing reassurance is already prominently displayed." },
+  { title: "Lock icon governance", copy: "Every lock icon on this page is closed. We believe consistency matters." },
+  { title: "Continuous improvement", copy: "We keep looking for new ways to put more distance between the words &quot;security&quot; and &quot;specifics&quot;." },
+  { title: "Peace of mind", copy: "Read this page as often as necessary. The locks will still be here." },
+];
+---
+
+<Layout title="Security" description="Southbag takes your security very, very seriously. A satirical statement, with locks." currentPage="security" enableAnalytics={false} breadcrumbs={[{ name: "Southbag", path: "/" }, { name: "Security", path: "/security" }]}>
+  <svg class="lock-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="sb-security-lock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M7 10V7a5 5 0 0 1 10 0v3m-12 0h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm7 4v3"/></symbol></svg>
+  <header class="security-hero">
+    <div class="sb-container hero-inner">
+      <div>
+        <p class="kicker">Southbag / Statement of reassurance</p>
+        <h1>We take your security very, very seriously.</h1>
+        <p class="intro">Your peace of mind is a priority. That is why we have given it a dedicated page and a considerable number of padlocks.</p>
+        <p class="satire">Satire. The padlocks are decorative, not security assurances.</p>
+      </div>
+      <div class="lock-panel" aria-hidden="true">
+        <svg class="hero-lock"><use href="#sb-security-lock" /></svg>
+        <div class="lock-strip">{Array.from({ length: 7 }, () => <svg><use href="#sb-security-lock" /></svg>)}</div>
+        <span>Fig. 01 / Reassurance, pictured</span>
+      </div>
+    </div>
+  </header>
+  <section class="sb-container security-body" aria-labelledby="security-layers">
+    <p class="kicker">The Southbag approach</p>
+    <h2 id="security-layers">A framework for feeling secure</h2>
+    <div class="cards">
+      {layers.map(({ title, copy }) => (
+        <article>
+          <svg aria-hidden="true"><use href="#sb-security-lock" /></svg>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>
+      ))}
+    </div>
+    <p class="signoff"><svg aria-hidden="true"><use href="#sb-security-lock" /></svg> Questions may be directed to Kevin. Response times are not guaranteed. Kevin is watching.</p>
+  </section>
+</Layout>
+
+<style>
+  .lock-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .security-hero {
+    border-bottom: 1px solid var(--sb-border);
+    background: linear-gradient(90deg, #17264133 1px, transparent 1px), linear-gradient(#17264133 1px, transparent 1px), var(--sb-surface);
+    background-size: 40px 40px;
+  }
+  .hero-inner { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: clamp(24px, 6vw, 90px); padding-block: clamp(40px, 6vw, 84px); }
+  .kicker, .lock-panel span { color: #8ca9da; font: 500 11px/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .15em; }
+  h1, h2, h3 { color: var(--sb-heading); font-family: var(--font-display); font-weight: 500; line-height: 1.02; }
+  h1 { font-size: clamp(43px, 7vw, 92px); margin: 16px 0; max-width: 12ch; }
+  h2 { font-size: clamp(33px, 4vw, 53px); margin: 6px 0 24px; }
+  h3 { font-size: 28px; margin: 10px 0 8px; }
+  .intro { max-width: 42ch; font-size: 17px; }
+  .satire { color: #9baabf; margin-top: 14px; }
+  .lock-panel { text-align: center; border: 1px solid var(--sb-accent-border); background: #0e172788; padding: 22px 12px; color: #6793de; }
+  .hero-lock { width: clamp(68px, 11vw, 150px); height: auto; display: block; margin: 0 auto 14px; }
+  .lock-strip { display: flex; justify-content: center; gap: clamp(4px, 1.5vw, 18px); margin-bottom: 14px; }
+  .lock-strip svg, article svg, .signoff svg { width: 23px; height: 23px; flex: 0 0 auto; color: #6793de; }
+  .security-body { padding-top: 44px; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  article { padding: 20px; background: var(--sb-card); border: 1px solid var(--sb-border); }
+  .signoff { display: flex; gap: 10px; align-items: center; margin-top: 24px; }
+  @media (max-width: 700px) { .hero-inner { grid-template-columns: 1fr; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 430px) { .cards { grid-template-columns: 1fr; } }
+</style>
